@@ -1,0 +1,47 @@
+﻿<Window x:Class="WpfApp1.Window1"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Статистика языков" Height="549" Width="400">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <!-- Добавили новую строку для кнопки -->
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,5">
+            <Label Content="Количество студентов:"/>
+            <TextBox x:Name="Students" Margin="0,0,0,5" Padding="5"/>
+            <Button x:Name="StartButton" Content="Начать опрос" Padding="5" Click="StartButton_Click"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="1" x:Name="Prompt" TextWrapping="Wrap" Margin="0,10" 
+                   Text="Введите количество студентов и нажмите 'Начать'"/>
+
+        <StackPanel Grid.Row="2" Margin="0,5">
+            <Label Content="Ввод студента:"/>
+            <TextBox x:Name="InputBox" Margin="0,0,0,5" Padding="5"/>
+            <Button x:Name="ResultButton" Content="Отправить ответ" Padding="5" Click="ResultButton_Click" IsEnabled="False"/>
+        </StackPanel>
+
+        <Button Grid.Row="3" x:Name="ResetButton" Content="Новый опрос" Padding="5" Margin="0,10" Click="ResetButton_Click"/>
+
+        <Separator Grid.Row="4" Margin="0,10"/>
+
+        <ScrollViewer Grid.Row="5" VerticalScrollBarVisibility="Auto">
+            <TextBlock x:Name="Result" TextWrapping="Wrap" FontFamily="Consolas" Margin="5"/>
+        </ScrollViewer>
+        <Button Grid.Row="6" 
+                Content="Назад в меню" 
+                Click="Button6_Click" 
+                Height="35" 
+                Margin="0,10,0,0"
+                FontWeight="Bold"/>
+    </Grid>
+</Window>
